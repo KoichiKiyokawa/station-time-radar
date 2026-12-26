@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { createLimiter, planRoute, type RouteResult, type Station } from "./api/transit";
 import { DEFAULT_DESTINATIONS } from "./data/presets";
 import { cacheKey, getCached, setCached } from "./lib/routeCache";
@@ -98,6 +98,7 @@ export function retryDestination(d: Station) {
 
 export function updateOrigin(s: Station) {
   setOrigin({ name: s.name, lat: s.lat, lon: s.lon });
+  flush();
   saveJson(LS_ORIGIN, origin());
   runSearch();
 }
@@ -105,6 +106,7 @@ export function updateOrigin(s: Station) {
 export function setDepartureTime(t: "now" | string) {
   if (departure() === t) return;
   setDeparture(t);
+  flush();
   runSearch();
 }
 
@@ -113,6 +115,7 @@ export function addDestination(s: Station) {
   const key = destKey(station);
   if (destinations().some((d) => destKey(d) === key)) return;
   setDestinations([...destinations(), station]);
+  flush();
   saveJson(LS_DESTS, destinations());
   const o = origin();
   if (o) {
@@ -123,6 +126,7 @@ export function addDestination(s: Station) {
 
 export function removeDestination(key: string) {
   setDestinations(destinations().filter((d) => destKey(d) !== key));
+  flush();
   saveJson(LS_DESTS, destinations());
   setResults((prev) => {
     const { [key]: _, ...rest } = prev;
@@ -132,6 +136,7 @@ export function removeDestination(key: string) {
 
 export function resetDestinations() {
   setDestinations(DEFAULT_DESTINATIONS);
+  flush();
   saveJson(LS_DESTS, destinations());
   runSearch();
 }

@@ -1,4 +1,4 @@
-import { createSignal, onMount, Show } from "solid-js";
+import { createSignal, onSettled, Show } from "solid-js";
 import AttributionFooter from "./components/AttributionFooter";
 import DestinationEditor from "./components/DestinationEditor";
 import Radar from "./components/Radar";
@@ -9,7 +9,7 @@ import { departure, origin, runSearch, setDepartureTime, updateOrigin } from "./
 export default function App() {
   const [customTime, setCustomTime] = createSignal("09:00");
 
-  onMount(() => {
+  onSettled(() => {
     if (origin()) runSearch();
   });
 

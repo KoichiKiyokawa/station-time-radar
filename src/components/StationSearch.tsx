@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function StationSearch(props: Props) {
-  const [value, setValue] = createSignal(props.initialValue ?? "");
+  const [value, setValue] = createSignal(() => props.initialValue ?? "");
   const [items, setItems] = createSignal<SuggestedStation[]>([]);
   const [open, setOpen] = createSignal(false);
   const [active, setActive] = createSignal(-1);
@@ -104,7 +104,7 @@ export default function StationSearch(props: Props) {
           spellcheck={false}
           autocomplete="off"
           role="combobox"
-          aria-expanded={open()}
+          aria-expanded={open() ? "true" : "false"}
           class={`w-full rounded-2xl border border-white/10 bg-white/5 text-ink placeholder:text-muted/60 outline-none backdrop-blur transition-colors focus:border-accent/60 focus:bg-white/8 ${
             hero()
               ? "py-4 pl-13 pr-5 text-lg font-medium tracking-wide"
@@ -141,7 +141,7 @@ export default function StationSearch(props: Props) {
             {(item, i) => (
               <li
                 role="option"
-                aria-selected={active() === i()}
+                aria-selected={active() === i() ? "true" : "false"}
                 class={`flex cursor-pointer items-baseline gap-2.5 px-4 py-2.5 transition-colors ${
                   active() === i() ? "bg-accent/15" : "hover:bg-white/5"
                 }`}

@@ -1,12 +1,9 @@
-import { createResource, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, For, Loading, Show } from "solid-js";
 import { fetchFeeds } from "../api/transit";
 
 export default function AttributionFooter() {
   const [open, setOpen] = createSignal(false);
-  const [feeds] = createResource(
-    () => open() || undefined,
-    () => fetchFeeds(),
-  );
+  const feeds = createMemo(() => (open() ? fetchFeeds() : []));
 
   return (
     <footer class="border-t border-white/5 py-5 text-center text-[11px] text-muted/70">
@@ -46,9 +43,9 @@ export default function AttributionFooter() {
               </button>
             </div>
             <div class="overflow-y-auto px-5 py-3">
-              <Show when={!feeds.loading} fallback={<p class="py-4 text-muted">読み込み中…</p>}>
+              <Loading fallback={<p class="py-4 text-muted">読み込み中…</p>}>
                 <ul class="space-y-2">
-                  <For each={feeds() ?? []}>
+                  <For each={feeds()}>
                     {(f) => (
                       <li class="text-xs leading-relaxed">
                         <span class="font-semibold text-ink">{f.name}</span>
@@ -62,7 +59,7 @@ export default function AttributionFooter() {
                     )}
                   </For>
                 </ul>
-              </Show>
+              </Loading>
             </div>
           </div>
         </div>
