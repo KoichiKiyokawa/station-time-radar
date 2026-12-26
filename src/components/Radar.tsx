@@ -150,36 +150,36 @@ export default function Radar() {
       </text>
 
       {/* 行き先 */}
-      <For each={placed()}>
+      <For each={placed()} keyed={(p) => p.key}>
         {(p) => (
           <g
             style={{
-              transform: `translate(${p.x}px, ${p.y}px)`,
+              transform: `translate(${p().x}px, ${p().y}px)`,
               transition: "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)",
             }}
             class="cursor-pointer"
-            onMouseEnter={() => setHoverKey(p.key)}
+            onMouseEnter={() => setHoverKey(p().key)}
             onMouseLeave={() => setHoverKey(null)}
           >
-            <Show when={hoverKey() === p.key}>
-              <circle r={13} fill="none" stroke={p.color} stroke-opacity="0.6" stroke-width="2" />
+            <Show when={hoverKey() === p().key}>
+              <circle r={13} fill="none" stroke={p().color} stroke-opacity="0.6" stroke-width="2" />
             </Show>
-            <Show when={p.status === "loading"}>
+            <Show when={p().status === "loading"}>
               <circle r={5.5} fill="#64748B" opacity="0.4" class="animate-pulse" />
             </Show>
-            <Show when={p.status === "error"}>
+            <Show when={p().status === "error"}>
               <circle r={5.5} fill="none" stroke="#64748B" stroke-width="1.5" opacity="0.6" />
             </Show>
-            <Show when={p.status === "done"}>
+            <Show when={p().status === "done"}>
               <circle
-                r={hoverKey() === p.key ? 8.5 : 7}
-                fill={p.color}
+                r={hoverKey() === p().key ? 8.5 : 7}
+                fill={p().color}
                 stroke="var(--color-surface)"
                 stroke-width="2"
                 style={{ transition: "r 150ms" }}
               />
               <circle
-                r={hoverKey() === p.key ? 8.5 : 7}
+                r={hoverKey() === p().key ? 8.5 : 7}
                 fill="none"
                 stroke="white"
                 stroke-opacity="0.35"
@@ -191,17 +191,17 @@ export default function Radar() {
       </For>
 
       {/* ラベル（マーカーと別レイヤで最前面に） */}
-      <For each={placed()}>
+      <For each={placed()} keyed={(p) => p.key}>
         {(p) => (
           <g
             style={{
-              transform: `translate(${p.labelX}px, ${p.labelY}px)`,
+              transform: `translate(${p().labelX}px, ${p().labelY}px)`,
               transition: "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)",
             }}
             class="pointer-events-none"
           >
             <text
-              text-anchor={p.anchor}
+              text-anchor={p().anchor}
               paint-order="stroke"
               stroke="var(--color-surface)"
               stroke-width="4"
@@ -209,27 +209,27 @@ export default function Radar() {
               class="fill-ink"
               font-size="12.5"
               font-weight="600"
-              opacity={p.status === "done" ? 1 : 0.45}
+              opacity={p().status === "done" ? 1 : 0.45}
             >
-              {p.name}
-              <Show when={p.minutes !== undefined}>
+              {p().name}
+              <Show when={p().minutes !== undefined}>
                 <tspan
                   dx="5"
                   font-size="14"
                   font-weight="800"
                   style={{ "font-variant-numeric": "tabular-nums" }}
                 >
-                  {p.minutes}
+                  {p().minutes}
                 </tspan>
                 <tspan dx="1" font-size="10" class="fill-muted">
                   分
                 </tspan>
               </Show>
             </text>
-            <Show when={hoverKey() === p.key && p.lineNames}>
+            <Show when={hoverKey() === p().key && p().lineNames}>
               <text
                 y={15}
-                text-anchor={p.anchor}
+                text-anchor={p().anchor}
                 paint-order="stroke"
                 stroke="var(--color-surface)"
                 stroke-width="4"
@@ -237,7 +237,7 @@ export default function Radar() {
                 class="fill-muted"
                 font-size="10.5"
               >
-                {p.lineNames}
+                {p().lineNames}
               </text>
             </Show>
           </g>
